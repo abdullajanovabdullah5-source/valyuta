@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALYUTA.IO — Real-Vaqt Dollar Kursi va Konverter</title>
+    <meta name="description" content="AQSh Dollarining O'zbekistondagi real-vaqt kursi, interaktiv hisoblagich, kunlik grafiklar va valyuta o'zgarishlari tahlili.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Decor (Glow Effects) -->
+    <div class="decor-glow glow-1"></div>
+    <div class="decor-glow glow-2"></div>
+    <div class="decor-glow glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <h1>VALYUTA<span class="highlight">.IO</span></h1>
+            </div>
+            
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text" id="statusText">Jonli Bog'lanish</span>
+                </div>
+                
+                <div class="lang-selector">
+                    <button class="lang-btn active" id="btnUz" onclick="setLanguage('uz')">UZ</button>
+                    <button class="lang-btn" id="btnEn" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: Quick Rates & Calculator -->
+            <div class="dashboard-col left-col">
+                
+                <!-- Main Highlight Rate Card -->
+                <section class="glass-card main-rate-card" id="mainRateCard">
+                    <div class="card-header">
+                        <span class="label" id="lblMainUSD">AQSh Dollari kursi</span>
+                        <div class="rate-badge">
+                            <i class="fa-solid fa-arrow-trend-up" id="trendIcon"></i>
+                            <span id="txtTrendPercent">+0.15%</span>
+                        </div>
+                    </div>
+                    <div class="rate-display">
+                        <span class="currency-symbol">$1 = </span>
+                        <h2 id="mainRateValue">12,650.00</h2>
+                        <span class="currency-name">UZS</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="update-time" id="updateTimeText">Yangilandi: Bugun, 12:11</span>
+                        <button class="refresh-btn" id="refreshBtn" aria-label="Kursni yangilash">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Interactive Converter Card -->
+                <section class="glass-card converter-card">
+                    <h3 class="section-title" id="lblConverterTitle"><i class="fa-solid fa-calculator text-primary"></i> Valyuta Konverteri</h3>
+                    
+                    <div class="converter-inputs">
+                        <!-- Input Group From -->
+                        <div class="input-group">
+                            <label for="amountFrom" id="lblFrom">Sotaman / Bor</label>
+                            <div class="input-wrapper">
+                                <span class="input-currency-badge" id="badgeFrom">USD</span>
+                                <input type="number" id="amountFrom" value="100" min="0" step="any">
+                            </div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <div class="swap-action-wrapper">
+                            <button class="swap-btn" id="swapBtn" aria-label="Yo'nalishni o'zgartirish">
+                                <i class="fa-solid fa-repeat"></i>
+                            </button>
+                        </div>
+
+                        <!-- Input Group To -->
+                        <div class="input-group">
+                            <label for="amountTo" id="lblTo">Olaman / O'girish</label>
+                            <div class="input-wrapper">
+                                <span class="input-currency-badge" id="badgeTo">UZS</span>
+                                <input type="number" id="amountTo" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick amount selection buttons -->
+                    <div class="quick-amounts-wrapper">
+                        <span class="quick-label" id="lblQuickSelect">Tezkor miqdor:</span>
+                        <div class="quick-tags" id="quickTags">
+                            <button class="tag-btn" data-value="10">$10</button>
+                            <button class="tag-btn active" data-value="100">$100</button>
+                            <button class="tag-btn" data-value="500">$500</button>
+                            <button class="tag-btn" data-value="1000">$1,000</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rate Alarm Setting (Mock Alert) -->
+                <section class="glass-card alarm-card">
+                    <h3 class="section-title" id="lblAlertTitle"><i class="fa-solid fa-bell text-secondary"></i> Kurs haqida bildirishnoma</h3>
+                    <p class="description-text" id="lblAlertDesc">Dollar kursi siz belgilagan narxga yetganda biz sizni ogohlantiramiz.</p>
+                    <div class="alarm-inputs">
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">$1 = </span>
+                            <input type="number" id="alertTargetRate" value="12700" placeholder="Masalan: 12700">
+                            <span class="currency-suffix">UZS</span>
+                        </div>
+                        <button class="action-btn" id="setAlertBtn">
+                            <i class="fa-solid fa-bell-plus"></i> <span id="lblSetAlertBtn">Faollashtirish</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- COLUMN 2: Chart Analytics & Other Rates -->
+            <div class="dashboard-col right-col">
+                
+                <!-- Chart Panel -->
+                <section class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title-area">
+                            <h3 class="section-title" id="lblChartTitle"><i class="fa-solid fa-chart-line text-accent"></i> Dollar Kursi Dinamikasi</h3>
+                            <span class="subtitle" id="lblChartSubtitle">USD/UZS trend tahlili</span>
+                        </div>
+                        <div class="chart-timeframes" id="chartTimeframes">
+                            <button class="time-btn" data-days="7" id="btn7d">7 KUN</button>
+                            <button class="time-btn active" data-days="30" id="btn30d">30 KUN</button>
+                            <button class="time-btn" data-days="365" id="btn365d">1 YIL</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="rateChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Grid of other global rates relative to UZS & USD -->
+                <section class="glass-card other-rates-card">
+                    <h3 class="section-title" id="lblOtherRatesTitle"><i class="fa-solid fa-globe text-primary"></i> Boshqa Valyutalar Kursi</h3>
+                    
+                    <div class="rates-grid" id="ratesGrid">
+                        <!-- Rate card 1 (EUR/UZS) -->
+                        <div class="rate-mini-item">
+                            <div class="mini-icon eur">€</div>
+                            <div class="mini-details">
+                                <span class="pair">EUR / UZS</span>
+                                <span class="name" id="lblEurName">Yevro</span>
+                            </div>
+                            <div class="mini-value-area">
+                                <span class="value" id="valEurUzs">13,540</span>
+                                <span class="change positive"><i class="fa-solid fa-caret-up"></i> +0.22%</span>
+                            </div>
+                        </div>
+
+                        <!-- Rate card 2 (RUB/UZS) -->
+                        <div class="rate-mini-item">
+                            <div class="mini-icon rub">₽</div>
+                            <div class="mini-details">
+                                <span class="pair">RUB / UZS</span>
+                                <span class="name" id="lblRubName">Rossiya Rubli</span>
+                            </div>
+                            <div class="mini-value-area">
+                                <span class="value" id="valRubUzs">142.50</span>
+                                <span class="change negative"><i class="fa-solid fa-caret-down"></i> -0.45%</span>
+                            </div>
+                        </div>
+
+                        <!-- Rate card 3 (GBP/UZS) -->
+                        <div class="rate-mini-item">
+                            <div class="mini-icon gbp">£</div>
+                            <div class="mini-details">
+                                <span class="pair">GBP / UZS</span>
+                                <span class="name" id="lblGbpName">Funt Sterling</span>
+                            </div>
+                            <div class="mini-value-area">
+                                <span class="value" id="valGbpUzs">16,110</span>
+                                <span class="change positive"><i class="fa-solid fa-caret-up"></i> +0.08%</span>
+                            </div>
+                        </div>
+
+                        <!-- Rate card 4 (EUR/USD) -->
+                        <div class="rate-mini-item">
+                            <div class="mini-icon usd"><i class="fa-solid fa-dollar-sign"></i></div>
+                            <div class="mini-details">
+                                <span class="pair">EUR / USD</span>
+                                <span class="name" id="lblEurUsdName">Yevro / Dollar</span>
+                            </div>
+                            <div class="mini-value-area">
+                                <span class="value" id="valEurUsd">1.074</span>
+                                <span class="change positive"><i class="fa-solid fa-caret-up"></i> +0.11%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Commercial Bank Rates Card -->
+                <section class="glass-card bank-rates-card">
+                    <h3 class="section-title" id="lblBankRatesTitle"><i class="fa-solid fa-building-columns text-secondary"></i> Tijorat Banklari Kurslari</h3>
+                    <div class="bank-rates-list" id="bankRatesList">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p id="lblFooterText">&copy; 2026 VALYUTA.IO. Barcha huquqlar himoyalangan. Kurs ma'lumotlari hisob-kitoblar uchun taqdim etiladi.</p>
+            <div class="footer-links">
+                <a href="#" id="lblTerms">Foydalanish shartlari</a>
+                <a href="#" id="lblPrivacy">Maxfiylik siyosati</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
