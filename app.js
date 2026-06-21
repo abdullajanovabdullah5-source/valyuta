@@ -1,16 +1,16 @@
 // App State
 const state = {
     rates: {
-        UZS: 12680.00,
-        EUR: 0.924,
-        RUB: 88.50,
-        GBP: 0.789,
+        UZS: 12050.00,
+        EUR: 12890.00,
+        RUB: 136.50,
+        GBP: 15250.00,
     },
     previousRates: {
-        UZS: 12650.00,
-        EUR: 0.922,
-        RUB: 88.90,
-        GBP: 0.788,
+        UZS: 12030.00,
+        EUR: 12870.00,
+        RUB: 137.00,
+        GBP: 15210.00,
     },
     direction: 'USD_TO_UZS', // 'USD_TO_UZS' or 'UZS_TO_USD'
     timeframe: 30, // 7, 30, 365 days
